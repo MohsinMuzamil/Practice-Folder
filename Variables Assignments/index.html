@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variables Assignments</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <script src="script.js" defer></script>
+</head>
+<body>
+ 
+<div id="Task1"> 
+
+    <h1>Task 1: Variable Declaration and Assignment</h1>
+
+    <P>
+        <h3>Describe the differences between var, let, and const for variable declaration.</h3>
+    <strong>var</strong>
+     In var we can re-decleare the name also we can re-assign the value of the variable
+      </br> Var is Globaly scoped
+    </br>  <strong>Let</strong>
+      In let we can't re-decleare the name but we can re-assign the value of the variable
+      </br> Let is Block scoped
+     <strong>Const</strong>
+        In const we can't re-decleare the name also we can't re-assign the value of the variable
+       </br> Const is Block scoped
+    </P>
+<br>
+    <p>
+        <h3>Provide examples of each keyword to demonstrate their behavior in different scenarios.</h3>
+        Ans in SCript.js file  Name as example of variable behavior 
+    </p>
+<br>
+    <p>
+        <h3>Discuss the importance of choosing the appropriate variable declaration based on the use case.</h3>
+        ,<br>So we know that var can be re-decleared and re-assigned so if we want to use the same variable name in different scopes we can use var but it is not a good practice to use var because it can lead to confusion and bugs in the code.
+        <br>Let is a better option than var because it can't be re-decleared but it can be re-assigned so if we want to use the same variable name in different scopes we can use let.
+        <br>Const is the best option because it can't be re-decleared and can't br e-assigned so if we want to use a variable that we don't want to change its value we can use const.
+    </p>
+
+</div>
+    
+<div id="Task2">
+    <h1>Task 2: Hoisting</h1>
+
+    <P>
+        <h3>Define hoisting and how it affects variable declarations in JavaScript.</h3>
+        <br>Hoisting in a JavaScript mechanism where variable and function declarations are moved to the top of their containing scope during the compilation phase before code execution.
+    </P>
+
+    <p>
+        <h3>Discuss the hoisting behavior of var, let, and const variables.</h3>
+        <br>Variables declared with var are hoisted and initialized with undefined, meaning they can be accessed before their declaration without causing an error.
+        <br>Variables declared with let and const are also hoisted but are not initialized. Accessing them before their declaration results in a ReferenceError due to the temporal dead zone (TDZ).
+    </p>
+
+    <p>
+        <h3>Provide examples to illustrate hoisting with each variable type.</h3>
+        Ans in SCript.js file  Name as example of variable hoisting behavior 
+    </p>
+</div>
+   
+<div id="Task3">
+    <h1>Task 3: Scopes in JavaScript</h1>
+
+    <p>
+        <h3>Define the concept of scope in programming.</h3>
+        <br>Scope determines the accessibility (visibility) of variables.
+    </p>>
+
+    <p>
+        <h3>Explain global scope and how global variables are accessed throughout the code.</h3>
+        <br>Global Scope: Variables declared outside any function or block are in the global scope and can be accessed from anywhere in the code.
+        <br >Example:
+        <br> var globalVar = "I am a global variable";
+        <br> Also  those variale which are not declared with var, let or const are also global variables.
+    </p>     
+    
+    <p>
+        <h3>Describe function scope and how it affects variables declared inside functions.</h3>
+        </br>Function Scope: Variables declared within a function using var, let, or const are scoped to that function and cannot be accessed from outside the function.
+        </br>It means that these variables are only available within the function they are defined in. we cannot access them from outside the function.
+    </p>
+
+    <p>
+        <h3>Discuss block scope and discuss its impact on variables declared using let and const.</h3>
+        <br>Block Scope: Variables declared with let and const are block-scoped, meaning they are only accessible within the block (enclosed by curly braces {}) in which they are defined.
+        <br>This is significant because it helps prevent variable name collisions and unintended side effects by limiting the variable's visibility to the specific block.
+    </p>
+
+    <p>
+        <h3>Provide examples to demonstrate each type of scope.</h3>
+        Ans in SCript.js file  Name as example of variable scope 
+    </p>
+</div>
+    <script>
+
+// Example of variable behavior using var, let, and const
+
+var a = 10 ; 
+var a;  // re-decleared
+a = 20 ; // re-assigned
+
+let b = 30 ;
+// let b;  // re-decleared (This will cause an error)
+b = 40 ; // re-assigned
+
+const c = 50 ;
+// const c;  // re-decleared (This will cause an error)
+// c = 60 ; // re-assigned (This will cause an error)
+
+
+// Example of variable hoisting behavior
+
+console.log(x); // undefined (due to hoisting)
+var x = 5;
+// console.log(y); // ReferenceError (temporal dead zone)
+let y = 10;
+// console.log(z); // ReferenceError (temporal dead zone)
+const z = 15;
+  
+
+// Example of variable scope
+var globalVar = "I am a global variable";
+
+function exampleFunction() {
+    var functionVar = "I am a function variable";
+    if (true) {
+        let blockVar = "I am a block variable";
+        console.log(blockVar); // Accessible here
+    }
+}
+
+console.log(globalVar); // Accessible here
+// console.log(functionVar); // Not accessible here (will cause an error)
+// console.log(blockVar); // Not accessible here (will cause an error)
+
+
+    </script>
+</body>
+</html>
